@@ -1,128 +1,125 @@
 # ⬢ Zylodux PhBot Tools
 
-phBot için geliştirilen Zylodux eklenti paketi. Tek panelden kurulum, otomatik güncelleme
-ve sürekli genişleyen özelliklerle botunuzu daha az uğraşla daha verimli kullanın.
+A growing collection of phBot plugins by Zylodux. Install everything from a single panel,
+get updates automatically, and spend less time managing your bot.
 
-> 🚧 Proje aktif olarak geliştiriliyor. Yeni eklentiler ve özellikler düzenli olarak eklenecek.
+> 🚧 This project is under active development. New plugins and features are added regularly.
 
 ---
 
 ## 📦 Zylodux Plugin Manager
 
-Bütün Zylodux eklentilerini tek bir yerden yöneten ana araç.
+The core tool that manages every Zylodux plugin from one place.
 
-- **Tek panel:** Tüm eklentileri tek tıkla kur, tek tıkla güncelle
-- **Otomatik güncelleme:** Yeni sürüm çıkınca kendisi günceller
-- **Oyun içi bildirim:** Güncelleme geldiğinde oyunda haber verir
-- **Güvenli:** Sadece resmi Zylodux reposundan, doğrulanmış dosyaları kurar
+- **One panel:** Install or update any plugin with a single click
+- **Automatic updates:** New versions are installed for you in the background
+- **In-game notifications:** Get notified in game when an update arrives
+- **Safe:** Only installs verified files from the official Zylodux repository
 
 ---
 
-## 🚀 Kurulum
+## 🚀 Installation
 
-### 1. Dosyayı indirin
-[Releases](https://github.com/Zylodux/PhBot-Tools/releases) sayfasına gidin, en son sürümün altındaki
-**ZyloduxPluginManager.py** dosyasını indirin.
+### 1. Download the file
+Open the [Releases](https://github.com/Zylodux/PhBot-Tools/releases) page and download
+**ZyloduxPluginManager.py** from the latest release.
 
-### 2. Plugins klasörüne koyun
-phBot'un kurulu olduğu klasörü açın. İçinde **`Plugins`** adında bir klasör var.
-İndirdiğiniz dosyayı bu klasörün içine kopyalayın.
+### 2. Put it in the Plugins folder
+Open the folder where phBot is installed. Inside it there is a folder named **`Plugins`**.
+Copy the downloaded file into that folder.
 
 ```
 phBot/
 └── Plugins/
-    └── ZyloduxPluginManager.py   ← buraya
+    └── ZyloduxPluginManager.py   ← here
 ```
 
-> `Plugins` klasörü yoksa phBot klasörünün içinde bu isimle siz oluşturun.
+> If there is no `Plugins` folder, create one with that exact name inside the phBot folder.
 
-### 3. phBot'u açın
-phBot açıkken kurduysanız kapatıp yeniden açın. Açılınca log ekranında şu satırı görmelisiniz:
+### 3. Start phBot
+If phBot was already running, close it and start it again. You should see this line in the log:
 
 ```
 [ZyloduxPluginManager] v1.0.0 loaded - Made By Zylodux
 ```
 
-### 4. Eklentileri kurun
-phBot'ta **Plugins** bölümüne girin ve **Zylodux Plugins** sekmesini açın.
+### 4. Install plugins
+In phBot, go to the **Plugins** section and open the **Zylodux Plugins** tab.
 
-- Liste otomatik olarak yüklenir. Yüklenmediyse **↻ Check for updates** butonuna basın.
-- Kurmak istediğiniz eklentiyi listeden seçin, **Install / Update** butonuna basın.
-- Kurulu eklentilerin hepsini güncellemek için **Update all** butonunu kullanın.
+- The list loads automatically. If it doesn't, press **↻ Check for updates**.
+- Select a plugin from the list and press **Install / Update**.
+- Press **Update all** to update every installed plugin at once.
 
-### 5. Değişiklikleri uygulayın
-Yeni kurulan ya da güncellenen eklentilerin çalışması için phBot'ta eklentileri yeniden yükleyin
-veya phBot'u yeniden başlatın.
+### 5. Apply the changes
+Reload plugins in phBot or restart phBot so newly installed or updated plugins take effect.
 
-### Liste işaretleri
+### List markers
 
-| İşaret | Anlamı |
+| Marker | Meaning |
 |:---:|---|
-| ★ | Çekirdek eklenti |
-| ● | Kurulu ve güncel |
-| ↑ | Güncelleme var |
-| ○ | Kurulu değil |
-| ◆ | Sizdeki sürüm yayınlanandan yeni |
+| ★ | Core plugin |
+| ● | Installed and up to date |
+| ↑ | Update available |
+| ○ | Not installed |
+| ◆ | Your local version is newer than the release |
 
-### Otomatik güncelleme
-Panelde **Automatic updates** kutusu varsayılan olarak açıktır. Araç phBot açılınca ve sonrasında
-10 dakikada bir kontrol eder, kurulu eklentileri kendisi günceller ve oyun içinde bildirim gösterir.
-Kurulu olmayan eklentileri kendiliğinden kurmaz. Kapatmak için kutudaki işareti kaldırmanız yeterli.
+### Automatic updates
+The **Automatic updates** box in the panel is enabled by default. The manager checks for updates
+when phBot starts and every 10 minutes after that, updates your installed plugins and shows an
+in-game notice. It never installs plugins you don't already have. Untick the box to turn it off.
 
-### Sorun giderme
-- **Sekme görünmüyor:** Dosyanın doğrudan `Plugins` klasöründe olduğundan ve adının
-  `ZyloduxPluginManager.py` olduğundan emin olun (sonunda `.txt` ya da `(1)` olmamalı).
-- **"Sync failed" yazıyor:** İnternet bağlantınızı kontrol edin. Güvenlik duvarı ya da antivirüs
-  phBot'un GitHub'a bağlanmasını engelliyor olabilir.
-- **Güncellendi ama değişmedi:** Eklentileri yeniden yükleyin ya da phBot'u yeniden başlatın.
-
----
-
-## 🗺️ Yol Haritası
-
-### 📲 Telegram Entegrasyonu
-- Bot durumunu telefondan takip etme
-- Karakter öldü, bağlantı koptu, envanter doldu gibi anlık bildirimler
-- Tek ayar, tüm Zylodux eklentileri için ortak kullanım
-
-### 💬 Discord Entegrasyonu
-- Discord kanalına bot bildirimleri
-- Topluluk sunucusu: destek, duyurular ve öneriler
-
-### 🧙 Karakter Config Şablonları
-- Wizard, Warrior ve diğer build'ler için hazır ayar şablonları
-- Yeni karaktere tek tıkla uygulama
-- Otomatik yedekleme ve geri alma
-
-### ⚙️ Otomatik Özellikler
-- Rutin oyun içi işler için otomasyon eklentileri
-- Karakter bazlı eklenti yönetimi
-- Daha fazla kullanışlı phBot aracı
-
-Önerileriniz varsa Discord üzerinden iletebilirsiniz.
+### Troubleshooting
+- **The tab doesn't show up:** Make sure the file sits directly in the `Plugins` folder and is named
+  exactly `ZyloduxPluginManager.py` (no `.txt` or `(1)` at the end).
+- **"Sync failed":** Check your internet connection. A firewall or antivirus may be blocking phBot
+  from reaching GitHub.
+- **Updated but nothing changed:** Reload plugins or restart phBot.
 
 ---
 
-## 🛠️ Geliştiriciler için
+## 🗺️ Roadmap
 
-### Yeni eklenti / güncelleme yayınlamak
+### 📲 Telegram Integration
+- Monitor your bot from your phone
+- Instant alerts: character died, disconnected, inventory full and more
+- One shared setting used by every Zylodux plugin
 
-1. Eklentiyi `plugins/` klasörüne koyun. Dosyada `pVersion = '1.0.0'` satırı olmalı.
-2. Güncellemede `pVersion` değerini artırın (ör. `1.0.0` → `1.0.1`).
-3. İsterseniz `plugins.json` dosyasına görünen ad ve açıklama ekleyin.
-4. Repo kökünde çalıştırın:
+### 💬 Discord Integration
+- Bot notifications in your Discord channel
+- Community server for support, announcements and suggestions
+
+### 🧙 Character Config Templates
+- Ready-made setting templates for Wizard, Warrior and other builds
+- Apply to a new character with one click
+- Automatic backup and restore
+
+### ⚙️ Automation
+- Plugins that automate routine in-game tasks
+- Per-character plugin management
+- Many more handy phBot tools
+
+Have a suggestion? Reach out on Discord.
+
+---
+
+## 🛠️ For Developers
+
+### Publishing a new plugin or update
+
+1. Put the plugin in the `plugins/` folder. The file must contain a `pVersion = '1.0.0'` line.
+2. Bump `pVersion` for every update (e.g. `1.0.0` → `1.0.1`).
+3. Optionally add a display name and description in `plugins.json`.
+4. Run from the repository root:
 
    ```
    python tools/build_manifest.py
    ```
 
-5. Değişen dosyaları ve `manifest.json`'ı birlikte commit + push edin.
-
-Plugin Manager bir dosyayı yalnızca `manifest.json`'daki SHA-256 ile eşleşirse kurar.
+5. Commit and push the changed files together with `manifest.json`.
 
 ---
 
-## 📞 İletişim
+## 📞 Contact
 
 - Discord: **zylodux**
 - GitHub: [Zylodux](https://github.com/Zylodux)
