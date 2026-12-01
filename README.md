@@ -18,6 +18,19 @@ The core tool that manages every Zylodux plugin from one place.
 
 ---
 
+## 🧩 Available Plugins
+
+<!-- PLUGIN_TABLE_START -->
+| Plugin | Version | Description |
+|---|---:|---|
+| [Zylodux Plugin Manager ⚡](plugins/ZyloduxPluginManager/) | 1.3.0 | Installs and auto-updates Zylodux phBot plugins from GitHub. |
+<!-- PLUGIN_TABLE_END -->
+
+Each plugin has its own `changelog.md` in its folder. In the manager, select a plugin and press
+**What's new** to see its latest release notes.
+
+---
+
 ## 🚀 Installation
 
 ### 1. Download the file
@@ -49,6 +62,12 @@ In phBot, go to the **Plugins** section and open the **Zylodux Plugins** tab.
 - The list loads automatically. If it doesn't, press **↻ Check for updates**.
 - Select a plugin from the list and press **Install / Update**.
 - Press **Update all** to update every installed plugin at once.
+- Press **What's new** to write the selected plugin's release notes to the log.
+- Use the **GitHub** and **Discord** buttons at the top to reach us.
+
+### Manual installation
+Prefer not to use the manager? Open the plugin's folder under [`plugins`](plugins/), download its
+`.py` file, copy it into the phBot `Plugins` folder and reload plugins or restart phBot.
 
 ### 5. Apply the changes
 Reload plugins in phBot or restart phBot so newly installed or updated plugins take effect.
@@ -104,18 +123,43 @@ Have a suggestion? Reach out on Discord.
 
 ## 🛠️ For Developers
 
+### Repository structure
+
+```
+PhBot-Tools/
+├── manifest.json            ← generated, read by the manager
+├── plugins.json             ← display names, descriptions, core flag
+├── plugins/
+│   └── <PluginId>/
+│       ├── <PluginId>.py
+│       └── changelog.md
+└── tools/
+    └── build_manifest.py
+```
+
 ### Publishing a new plugin or update
 
-1. Put the plugin in the `plugins/` folder. The file must contain a `pVersion = '1.0.0'` line.
+1. Create `plugins/<PluginId>/<PluginId>.py`. The file must contain a `pVersion = '1.0.0'` line.
 2. Bump `pVersion` for every update (e.g. `1.0.0` → `1.0.1`).
-3. Optionally add a display name and description in `plugins.json`.
-4. Run from the repository root:
+3. Add a matching section to `plugins/<PluginId>/changelog.md`:
+
+   ```
+   ## v1.0.1
+
+   ### Fixed
+   - What was fixed.
+   ```
+
+4. Add a display name and description in `plugins.json`.
+5. Run from the repository root:
 
    ```
    python tools/build_manifest.py
    ```
 
-5. Commit and push the changed files together with `manifest.json`.
+   This updates `manifest.json` and the plugin table above. It stops with a clear message if a
+   version was not bumped or a changelog entry is missing.
+6. Commit and push everything together.
 
 ---
 

@@ -6,10 +6,11 @@
       "name": "Zylodux Plugin Manager",
       "description": "Installs and auto-updates Zylodux phBot plugins from GitHub.",
       "core": true,
-      "version": "1.2.0",
+      "version": "1.3.0",
       "install_path": "ZyloduxPluginManager.py",
-      "download_url": "https://raw.githubusercontent.com/Zylodux/PhBot-Tools/main/plugins/ZyloduxPluginManager.py",
-      "sha256": "e6b95998d87a85f73f9acce5a21aff9791e6e6aa3184dda9a4cac74e57d25b9d"
+      "download_url": "https://raw.githubusercontent.com/Zylodux/PhBot-Tools/main/plugins/ZyloduxPluginManager/ZyloduxPluginManager.py",
+      "sha256": "3678f805e79a8417355bdac9067f88a83e7a2c195d510b46452e07567fdbbc1d",
+      "changelog": "### Added\n- Added a **What's new** button that writes the selected plugin's release notes to the phBot log.\n- Release notes of automatically updated plugins are now written to the log."
     }
   ]
 }

@@ -32,7 +32,7 @@ import webbrowser
 
 
 pName = 'ZyloduxPluginManager'
-pVersion = '1.2.0'
+pVersion = '1.3.0'
 
 
 # =============================================================================
@@ -245,6 +245,7 @@ class Package:
 
         self.title = str(entry.get('name') or self.id)
         self.summary = str(entry.get('description') or '').strip()
+        self.notes = str(entry.get('changelog') or '').strip()[:4000]
         self.url = ReleaseClient.ensure_trusted(entry.get('download_url'))
         self.path = self._resolve_path(entry.get('install_path'))
 
@@ -414,6 +415,7 @@ class Panel:
         QtBind.createButton(g, 'on_sync', u'↻  Check for updates', 12, 270)
         QtBind.createButton(g, 'on_install_selected', 'Install / Update', 160, 270)
         QtBind.createButton(g, 'on_update_all', 'Update all', 300, 270)
+        QtBind.createButton(g, 'on_whats_new', "What's new", 375, 270)
         self.auto_box = QtBind.createCheckBox(g, 'on_auto_toggle', 'Automatic updates', dx, 274)
 
         self._divider(12, 310, self.WIDTH)
@@ -572,6 +574,7 @@ class Manager:
             try:
                 package.install()
                 updated.append('%s v%s' % (package.title, package.version))
+                print_changelog(package)
             except Exception as error:
                 self._auto_failures.add(package.release_tag())
                 log('[%s] Auto update failed for %s: %s' % (pName, package.id, error))
@@ -644,6 +647,27 @@ def on_install_selected():
         manager.panel.set_status('Already up to date', Theme.OK)
     else:
         manager.request_install([package])
+
+
+def print_changelog(package):
+    log('[%s] ---- %s v%s ----' % (pName, package.title, package.version))
+    for line in (package.notes or 'No release notes.').splitlines():
+        line = line.strip().replace('**', '').replace('`', '')
+        if not line:
+            continue
+        if line.startswith('#'):
+            log('  [%s]' % line.lstrip('#').strip())
+        else:
+            log('    ' + line)
+
+
+def on_whats_new():
+    package = manager.panel.selected_package()
+    if package is None:
+        manager.panel.set_status('Select a plugin first', Theme.BUSY)
+        return
+    print_changelog(package)
+    manager.panel.set_status("Release notes written to the log", Theme.OK)
 
 
 def on_update_all():
