@@ -6,10 +6,10 @@
       "name": "Zylodux Plugin Manager",
       "description": "Installs and auto-updates Zylodux phBot plugins from GitHub.",
       "core": true,
-      "version": "1.1.1",
+      "version": "1.2.0",
       "install_path": "ZyloduxPluginManager.py",
       "download_url": "https://raw.githubusercontent.com/Zylodux/PhBot-Tools/main/plugins/ZyloduxPluginManager.py",
-      "sha256": "50d6dbaa207fcdd46d113c3c1f3c68adcf4044bad459c32a5e1cdaef49e96149"
+      "sha256": "e6b95998d87a85f73f9acce5a21aff9791e6e6aa3184dda9a4cac74e57d25b9d"
     }
   ]
 }

@@ -32,7 +32,7 @@ import webbrowser
 
 
 pName = 'ZyloduxPluginManager'
-pVersion = '1.1.1'
+pVersion = '1.2.0'
 
 
 # =============================================================================
@@ -54,8 +54,9 @@ class Config:
     PACKAGE_SIZE_LIMIT = 5 * 1024 * 1024
     SYNC_INTERVAL = 10 * 60
 
+    GITHUB_URL = 'https://github.com/%s/%s' % (OWNER, REPOSITORY)
     DISCORD_HANDLE = 'zylodux'
-    DISCORD_INVITE = ''          # Set an invite link to show a Discord button.
+    DISCORD_URL = ''             # Discord server invite or profile link.
 
     SETTINGS_FILE = pName + '.json'
     NOTICE_PREFIX = '[Zylodux]'
@@ -384,11 +385,8 @@ class Panel:
         # Header
         self._label(u'<font color="%s" size="4"><b>⬢ Zylodux Plugin Manager</b></font>' % Theme.BRAND, 12, 6)
         self._label(colored('v' + pVersion, Theme.TEXT_DIM), 290, 12)
-        if Config.DISCORD_INVITE:
-            QtBind.createButton(g, 'on_discord', 'Discord', 470, 6)
-        else:
-            self._label(u'<font color="%s">Discord: <b>%s</b></font>'
-                        % (Theme.TEXT_DIM, escape_html(Config.DISCORD_HANDLE)), 440, 11)
+        QtBind.createButton(g, 'on_github', 'GitHub', 400, 6)
+        QtBind.createButton(g, 'on_discord', 'Discord', 490, 6)
         self._label(colored('Made By Zylodux', Theme.BRAND, bold=True), 600, 11)
         self._divider(12, 30, self.WIDTH)
 
@@ -657,11 +655,25 @@ def on_auto_toggle(checked):
     manager.panel.set_status('Automatic updates %s' % ('on' if checked else 'off'), Theme.OK)
 
 
-def on_discord():
+def open_link(url, name):
     try:
-        webbrowser.open(Config.DISCORD_INVITE)
+        webbrowser.open(url)
+        manager.panel.set_status('Opening %s...' % name, Theme.OK)
     except Exception as error:
-        log('[%s] Could not open Discord: %s' % (pName, error))
+        log('[%s] Could not open %s: %s' % (pName, name, error))
+        manager.panel.set_status('Could not open %s' % name, Theme.FAIL)
+
+
+def on_github():
+    open_link(Config.GITHUB_URL, 'GitHub')
+
+
+def on_discord():
+    if Config.DISCORD_URL:
+        open_link(Config.DISCORD_URL, 'Discord')
+    else:
+        manager.panel.set_status('Discord: %s' % Config.DISCORD_HANDLE, Theme.ACCENT)
+        log('[%s] Discord: %s' % (pName, Config.DISCORD_HANDLE))
 
 
 def event_loop():

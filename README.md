@@ -40,7 +40,7 @@ phBot/
 If phBot was already running, close it and start it again. You should see this line in the log:
 
 ```
-[ZyloduxPluginManager] v1.1.1 loaded - Made By Zylodux
+[ZyloduxPluginManager] v1.2.0 loaded - Made By Zylodux
 ```
 
 ### 4. Install plugins
