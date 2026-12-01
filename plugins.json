@@ -1,0 +1,7 @@
+{
+  "ZyloduxPluginManager": {
+    "name": "Zylodux Plugin Manager",
+    "description": "Installs and auto-updates Zylodux phBot plugins from GitHub.",
+    "core": true
+  }
+}
