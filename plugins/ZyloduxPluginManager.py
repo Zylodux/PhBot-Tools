@@ -32,7 +32,7 @@ import webbrowser
 
 
 pName = 'ZyloduxPluginManager'
-pVersion = '1.0.0'
+pVersion = '1.1.0'
 
 
 # =============================================================================
@@ -76,7 +76,35 @@ class Status:
     LATEST = 'latest'
     AHEAD = 'ahead'
 
-    BADGE = {MISSING: u'○', OUTDATED: u'↑', LATEST: u'●', AHEAD: u'◆'}
+
+class Icons:
+    """Two icon sets: colourful emoji, and plain symbols as a fallback."""
+
+    EMOJI = {
+        'core': u'\u26a1',                    # high voltage
+        Status.LATEST: u'\u2705',             # check mark button
+        Status.OUTDATED: u'\U0001f195',       # NEW button
+        Status.MISSING: u'\U0001f4e5',        # inbox tray
+        Status.AHEAD: u'\U0001f680',          # rocket
+    }
+    CLASSIC = {
+        'core': u'\u2605',                    # star
+        Status.LATEST: u'\u25cf',             # filled circle
+        Status.OUTDATED: u'\u2191',           # up arrow
+        Status.MISSING: u'\u25cb',            # empty circle
+        Status.AHEAD: u'\u25c6',              # diamond
+    }
+    LEGEND = (
+        ('core', 'Core'),
+        (Status.LATEST, 'Up to date'),
+        (Status.OUTDATED, 'Update'),
+        (Status.MISSING, 'Not installed'),
+        (Status.AHEAD, 'Local newer'),
+    )
+
+    @classmethod
+    def pick(cls, use_emoji):
+        return cls.EMOJI if use_emoji else cls.CLASSIC
 
 
 # =============================================================================
@@ -127,7 +155,7 @@ def announce(message):
 # =============================================================================
 
 class Settings:
-    DEFAULTS = {'auto_update': True}
+    DEFAULTS = {'auto_update': True, 'emoji_icons': True}
 
     def __init__(self):
         self.path = os.path.join(plugins_directory(), Config.SETTINGS_FILE)
@@ -360,6 +388,7 @@ class Panel:
         self.handle = QtBind.init(__name__, 'Zylodux Plugins')
         self.rows = {}
         self.focused = None
+        self.icons = Icons.CLASSIC
         self._build()
 
     def _label(self, html, x, y):
@@ -384,8 +413,7 @@ class Panel:
 
         # Package list
         self._label(colored('PLUGINS', Theme.BRAND, bold=True), 12, 43)
-        self._label(u'<font color="%s">★ Core</font>&nbsp;&nbsp; ● Latest&nbsp;&nbsp; ↑ Update'
-                    u'&nbsp;&nbsp; ○ Not installed&nbsp;&nbsp; ◆ Local build' % Theme.BUSY, 12, 62)
+        self.legend = self._label('', 12, 62)
         self.list = QtBind.createList(g, 12, 84, 430, 170)
         self._divider(455, 43, 1, 211)
 
@@ -408,6 +436,7 @@ class Panel:
         QtBind.createButton(g, 'on_install_selected', 'Install / Update', 160, 270)
         QtBind.createButton(g, 'on_update_all', 'Update all', 300, 270)
         self.auto_box = QtBind.createCheckBox(g, 'on_auto_toggle', 'Automatic updates', dx, 274)
+        self.emoji_box = QtBind.createCheckBox(g, 'on_emoji_toggle', 'Emoji icons', dx + 140, 274)
 
         self._divider(12, 310, self.WIDTH)
         self._label(colored('Packages are verified with SHA-256 before they replace any file. '
@@ -430,12 +459,20 @@ class Panel:
     def set_auto(self, enabled):
         QtBind.setChecked(self.handle, self.auto_box, enabled)
 
+    def set_icon_style(self, use_emoji):
+        self.icons = Icons.pick(use_emoji)
+        QtBind.setChecked(self.handle, self.emoji_box, use_emoji)
+        legend = '&nbsp;&nbsp; '.join(
+            '%s %s' % (self.icons[key], label) for key, label in Icons.LEGEND)
+        QtBind.setText(self.handle, self.legend, '<font color="%s">%s</font>' % (Theme.BUSY, legend))
+
     # -- list ----------------------------------------------------------------
 
-    @staticmethod
-    def row_text(package):
-        return u'%s%s %s' % (u'★' if package.core else u' ',
-                             Status.BADGE[package.status()], package.title)
+    def row_text(self, package):
+        text = u'%s  %s' % (self.icons[package.status()], package.title)
+        if package.core:
+            text += u'  ' + self.icons['core']
+        return text
 
     def render(self, catalog):
         QtBind.clear(self.handle, self.list)
@@ -486,7 +523,7 @@ class Panel:
         lines = textwrap.wrap(package.summary or 'No description.', width=29)[:3]
         lines += [''] * (3 - len(lines))
 
-        header = u'★ CORE PLUGIN' if package.core else 'DETAILS'
+        header = (self.icons['core'] + u' CORE PLUGIN') if package.core else 'DETAILS'
         QtBind.setText(g, self.detail_header, colored(header, Theme.BUSY if package.core else Theme.BRAND,
                                                       bold=True, pad_to=16))
         QtBind.setText(g, self.detail_title, colored(package.title, Theme.ACCENT, bold=True, pad_to=width))
@@ -505,6 +542,7 @@ class Manager:
         self.catalog = Catalog()
         self.panel = Panel()
         self.panel.set_auto(self.settings.get('auto_update'))
+        self.panel.set_icon_style(self.settings.get('emoji_icons'))
 
         self._lock = threading.Lock()
         self._started = False
@@ -645,6 +683,12 @@ def on_update_all():
 def on_auto_toggle(checked):
     manager.settings.set('auto_update', bool(checked))
     manager.panel.set_status('Automatic updates %s' % ('on' if checked else 'off'), Theme.OK)
+
+
+def on_emoji_toggle(checked):
+    manager.settings.set('emoji_icons', bool(checked))
+    manager.panel.set_icon_style(bool(checked))
+    manager.panel.render(manager.catalog)
 
 
 def on_discord():

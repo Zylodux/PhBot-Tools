@@ -40,7 +40,7 @@ phBot/
 If phBot was already running, close it and start it again. You should see this line in the log:
 
 ```
-[ZyloduxPluginManager] v1.0.0 loaded - Made By Zylodux
+[ZyloduxPluginManager] v1.1.0 loaded - Made By Zylodux
 ```
 
 ### 4. Install plugins
@@ -55,13 +55,16 @@ Reload plugins in phBot or restart phBot so newly installed or updated plugins t
 
 ### List markers
 
-| Marker | Meaning |
+| Icon | Meaning |
 |:---:|---|
-| ★ | Core plugin |
-| ● | Installed and up to date |
-| ↑ | Update available |
-| ○ | Not installed |
-| ◆ | Your local version is newer than the release |
+| ✅ | Installed and up to date |
+| 🆕 | Update available |
+| 📥 | Not installed |
+| 🚀 | Your local version is newer than the release |
+| ⚡ | Core plugin |
+
+If the emoji icons don't display correctly on your system, untick **Emoji icons** in the panel to
+switch to simple symbols (● ↑ ○ ◆ ★).
 
 ### Automatic updates
 The **Automatic updates** box in the panel is enabled by default. The manager checks for updates
